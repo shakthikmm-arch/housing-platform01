@@ -1,0 +1,70 @@
+
+E:\sem4\spr01\backend>set ERROR_CODE=0 
+
+E:\sem4\spr01\backend>if not "" == "" (if exist "\bin\java.exe" (
+set "JAVA_EXE=\bin\java.exe"  
+ goto init 
+) ) 
+
+E:\sem4\spr01\backend>set "JAVA_EXE=java" 
+
+E:\sem4\spr01\backend>goto init 
+
+E:\sem4\spr01\backend>set MAVEN_PROJECTBASEDIR= 
+
+E:\sem4\spr01\backend>if not "" == "" goto endDetectBaseDir 
+
+E:\sem4\spr01\backend>set EXEC_DIR=E:\sem4\spr01\backend 
+
+E:\sem4\spr01\backend>set WBASEDIR=E:\sem4\spr01\backend 
+
+E:\sem4\spr01\backend>if exist "E:\sem4\spr01\backend\.mvn" goto baseDirFound 
+
+E:\sem4\spr01\backend>set MAVEN_PROJECTBASEDIR=E:\sem4\spr01\backend 
+
+E:\sem4\spr01\backend>goto endDetectBaseDir 
+
+E:\sem4\spr01\backend>set WRAPPER_JAR="E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar" 
+
+E:\sem4\spr01\backend>set WRAPPER_LAUNCHER=org.apache.maven.wrapper.MavenWrapperMain 
+
+E:\sem4\spr01\backend>set DOWNLOAD_URL="https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar" 
+
+E:\sem4\spr01\backend>for /F "tokens=1,2,3 delims==" %A in ("E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.properties") do (if "%A" == "wrapperUrl" set DOWNLOAD_URL="%B" ) 
+
+E:\sem4\spr01\backend>(if "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.properties" == "wrapperUrl" set DOWNLOAD_URL="" ) 
+
+E:\sem4\spr01\backend>if exist "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar" (if "" == "true" (echo Found "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar" ) )  else (
+if not "" == "" (SET DOWNLOAD_URL="/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar" )  
+ if "" == "true" (
+echo Couldn't find "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar", downloading it ...  
+ echo Downloading from: "https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.2.0/maven-wrapper-3.2.0.jar" 
+)  
+ powershell -Command "&{"		"$webclient = new-object System.Net.WebClient;"		"if (test-pathEnv:MVNW_USERNAME) {"		"  $webclient.Credentials = new-object System.Net.NetworkCredential($Env:MVNW_USERNAME, $Env:MVNW_PASSWORD);"		"}"		"$webclient.DownloadFile($DOWNLOAD_URL, "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar");"		"}"  
+ if "" == "true" (echo Finished downloading "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar" ) 
+) 
+
+E:\sem4\spr01\backend>set MAVEN_HOME=E:\sem4\spr01\backend\.mvn\wrapper\dists 
+
+E:\sem4\spr01\backend>"java"  -classpath "E:\sem4\spr01\backend\.mvn\wrapper\maven-wrapper.jar" org.apache.maven.wrapper.MavenWrapperMain  
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Users/SHAKTHI%20M/.m2/wrapper/dists/apache-maven-3.9.6-bin/3311e1d4/apache-maven-3.9.6/lib/jansi-2.4.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+-Dmaven.multiModuleProjectDirectory system property is not set.
+E:\sem4\spr01\backend>set ERROR_CODE=1 
+
+E:\sem4\spr01\backend>goto end 
+
+E:\sem4\spr01\backend>if not "" == "" goto skipRcPost 
+
+E:\sem4\spr01\backend>if exist "\mavenrc_post.bat" call "\mavenrc_post.bat" 
+
+E:\sem4\spr01\backend>if exist "\mavenrc_post.cmd" call "\mavenrc_post.cmd" 
+
+E:\sem4\spr01\backend>if "" == "on" pause
+
+E:\sem4\spr01\backend>if "" == "on" exit 1 
+
+E:\sem4\spr01\backend>exit /B 1 
